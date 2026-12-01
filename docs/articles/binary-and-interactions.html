@@ -122,14 +122,18 @@ on and off. apexog offers two estimators.</p>
 <code>(i.certified = subsidy)</code>). The control function is the
 generalized residual of the first-stage probit. This is the estimator of
 Stata’s <code>cfprobit</code> with a probit first stage, and apexog
-reproduces it exactly, standard error included.</p>
+reproduces its point estimate exactly. The standard error differs
+slightly from that of <code>margins</code> after <code>cfprobit</code>,
+because apexog adds the effect’s direct dependence on the estimated
+first stage, which <code>margins</code> omits (a ratio of 0.999 in the
+validation design of Taylor and Wulff 2026).</p>
 <p><strong>Recursive bivariate probit</strong>
 (<code>firststage = "biprobit"</code>). The outcome and the treatment
 are fitted jointly by maximum likelihood under bivariate normality of
 their errors, with the violation as an offset in the outcome equation.
-There is no generated regressor, so the standard errors are ordinary
-maximum-likelihood ones. The output also reports the estimated error
-correlation ρ.</p>
+There is no generated regressor, so the standard errors are the
+maximum-likelihood ones (robust, or cluster-robust). The output also
+reports the estimated error correlation ρ.</p>
 <p>A linear first stage is not a third route to a causal estimate. A 0/1
 treatment cannot have the normal linear first stage the control-function
 model assumes. apexog still fits it (it is the default in R when no
@@ -158,9 +162,10 @@ certification on the probability of promotion is about 0.21:</p>
 <p><strong>Which one?</strong> The two rest on different assumptions,
 and neither set nests the other (Wooldridge 2014). The control function
 is consistent under Wooldridge’s sufficiency assumption, that the
-outcome error depends on the instrument and the treatment only through
-the generalized residual. It is only an approximation when the errors
-are jointly normal, the model the bivariate probit assumes. The
+outcome error depends on the instrument, the controls and the treatment
+only through the generalized residual, together with a probit form for
+the outcome given that residual. It is only an approximation when the
+errors are jointly normal, the model the bivariate probit assumes. The
 approximation error grows with the correlation of the errors. In a large
 simulation (<em>N</em> = 400,000, true effect 0.211) the two-step
 estimate was:</p>
@@ -207,8 +212,8 @@ estimate was:</p>
 errors, use the bivariate probit. apexog prints a note whenever a
 generalized-residual control function is in use. The same caveat applies
 to fractional (<code>"fprobit"</code>) and count
-(<code>"poisson"</code>) treatments, for which no exact alternative is
-available. The bivariate probit handles one endogenous regressor; its
+(<code>"poisson"</code>) treatments, for which apexog has no exact
+alternative. The bivariate probit handles one endogenous regressor; its
 target is the average partial effect or, with a moderator, the average
 interaction effect (see below).</p>
 </div>
@@ -370,9 +375,14 @@ probit that treats the treatment as exogenous. In Stata:</p>
 </h2>
 <p>Radean, M. (2023). ginteff: A generalized command for computing
 interaction effects. <em>Stata Journal</em>, 23(2), 301–335. <a href="https://doi.org/10.1177/1536867X231175253" class="external-link uri">https://doi.org/10.1177/1536867X231175253</a></p>
+<p>Taylor, L., &amp; Wulff, J. N. (2026). Plausibly exogenous
+instruments in probit models: Sensitivity bounds for average partial and
+interaction effects. <em>arXiv preprint</em> arXiv:2611.23438. <a href="https://doi.org/10.48550/arXiv.2611.23438" class="external-link uri">https://doi.org/10.48550/arXiv.2611.23438</a></p>
 <p>Wooldridge, J. M. (2014). Quasi-maximum likelihood estimation and
 testing for nonlinear models with endogenous explanatory variables.
 <em>Journal of Econometrics</em>, 182(1), 226–234. <a href="https://doi.org/10.1016/j.jeconom.2014.04.020" class="external-link uri">https://doi.org/10.1016/j.jeconom.2014.04.020</a></p>
+<p>Wooldridge, J. M. (2015). Control function methods in applied
+econometrics. <em>Journal of Human Resources</em>, 50(2), 420–445. <a href="https://doi.org/10.3368/jhr.50.2.420" class="external-link uri">https://doi.org/10.3368/jhr.50.2.420</a></p>
 </div>
   </main><aside class="col-md-3"><nav id="toc"><h2>On this page</h2>
     </nav></aside>

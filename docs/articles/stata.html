@@ -172,9 +172,12 @@ UCI union over gamma grid (11 point(s) per IV):
 <strong>Baseline</strong>: the APE with a valid instrument
 (<em>γ</em> = 0). It equals
 <code>cfprobit promoted tenure manager (training = subsidy)</code>
-followed by <code>margins, dydx(training)</code>, point estimate and
-standard error. The standard error is the Murphy–Topel two-step standard
-error.</li>
+followed by <code>margins, dydx(training)</code> in its point estimate.
+The standard error is the two-step one of <a href="https://arxiv.org/abs/2611.23438" class="external-link">Taylor and Wulff (2026)</a>,
+Proposition 2: the Murphy–Topel correction for the estimated first stage
+plus the direct dependence of the effect on the first stage.
+<code>margins</code> omits that second term, so its standard error is
+slightly different (0.008323 here, against 0.008376).</li>
 <li>
 <strong>Scale</strong>: one unit of <em>γ</em> on the latent index
 changes the probability of promotion by 0.209 per unit of the subsidy,
@@ -182,8 +185,9 @@ on average. See <a href="gamma-scale.html">Which scale for the
 violation?</a>.</li>
 <li>
 <strong>UCI union</strong>: the union of the 95% confidence
-intervals over the eleven values of <em>γ</em>. For any violation in the
-range the APE lies between 0.097 and 0.190.</li>
+intervals over the eleven values of <em>γ</em>. If the true violation is
+in the range, the interval from 0.097 to 0.190 covers the APE with at
+least 95% probability in large samples.</li>
 </ul>
 <p>apexog is an estimation command. <code>e(b)</code> and
 <code>e(V)</code> hold the baseline estimate and its variance, so
@@ -194,7 +198,7 @@ work; the bounds are in <code>e(lb_training)</code> and
 <pre class="stata-output"><code>------------------------------------------------------------------------------
     promoted | Coefficient  Std. err.      z    P&gt;|z|     [95% conf. interval]
 -------------+----------------------------------------------------------------
-         (1) |   .1444568   .0083227    17.36   0.000     .1281446     .160769
+         (1) |   .1444568   .0083762    17.25   0.000     .1280397    .1608739
 ------------------------------------------------------------------------------</code></pre>
 <p>With <code>graph</code>, apexog plots the estimate and its confidence
 band against the assumed violation. Over ±0.20 the lower bound still
@@ -237,8 +241,9 @@ Prior-only spread of the point APEs (sensitivity band, no sampling noise):
 <p>apexog draws <em>γ</em> 1,000 times, refits at every draw, and adds
 each refit’s sampling noise to its estimate. The <strong>95% CI</strong>
 accounts for both the uncertainty about <em>γ</em> and the sampling
-uncertainty; the <strong>prior-only range</strong> shows how far the
-point estimate moves across the prior alone. The draws are in
+uncertainty (its coverage is an average over the prior, so it is only as
+good as the prior); the <strong>prior-only range</strong> shows how far
+the point estimate moves across the prior alone. The draws are in
 <code>e(gamma_sim)</code>, the refit estimates in
 <code>e(ape_sim)</code> and the combined draws in
 <code>e(ape_sim_cnv)</code>.</p>

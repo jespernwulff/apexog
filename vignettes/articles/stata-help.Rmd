@@ -155,7 +155,8 @@ Description
     the estimated Average Partial Effect of the endogenous regressor crosses
     zero or loses significance?  It adapts Conley, Hansen, and Rossi's (2012)
     "Plausibly Exogenous" framework -- originally formulated for 2SLS
-    coefficients -- to target the APE (probability scale) in cfprobit.
+    coefficients -- to target the APE (probability scale) in cfprobit.  The
+    method is developed in Taylor and Wulff (2026); see Citation.
 
     With aie(X Z) or a target() interaction spec, the same UCI/LTZ machinery
     instead targets the Average Interaction Effect (the AIE quantity reported
@@ -177,8 +178,10 @@ Description
         [gmin, gmax], the main-equation latent index is shifted by Z*gamma
         (via an offset term) and the APE + its delta-method standard error
         are recomputed.  Reports the union of per-gamma CIs.  This is the
-        conservative interval: it provides correct coverage as long as the
-        true gamma lies somewhere in [gmin, gmax].
+        conservative interval: in large samples it covers the effect with at
+        least the nominal probability as long as the true gamma lies
+        somewhere in [gmin, gmax] and the grid is fine enough to find the
+        extreme limits (Taylor and Wulff 2026, Proposition 3).
 
     ltz -- Local-to-Zero.  Draws gamma_i from the prior (Gaussian N(mu,
         omega) or distribution()), recomputes the APE and its Murphy-Topel SE
@@ -198,12 +201,15 @@ Description
     coefficients (Murphy & Topel 1985) plus the direct dependence of the
     effect on the estimated first stage, computed in Mata; the results header
     labels them "SE: two-step".  At gamma = 0 the point estimate matches
-    cfprobit + margins, dydx() to machine precision, and the SE differs from
-    that benchmark by the direct term only, about 1% (see Methods and
-    formulas).  With firststage(biprobit) (v0.19) the main equation is
-    instead the recursive bivariate probit fit jointly with the 0/1
-    treatment, and the SE is the MLE delta method; see the Options and
-    Methods sections for when to prefer it.
+    cfprobit + margins, dydx() to numerical precision (with a
+    fractional-probit first stage the coefficients match, but cfprobit's
+    post-estimation APE rebuilds the control function differently and is not
+    the same number), and the SE differs from that benchmark by the direct
+    term only, about 1% (see Methods and formulas).  With
+    firststage(biprobit) (v0.19) the main equation is instead the recursive
+    bivariate probit fit jointly with the 0/1 treatment, and the SE is the
+    MLE delta method; see the Options and Methods sections for when to prefer
+    it.
 
 
 Options
@@ -428,29 +434,30 @@ interactors are not supported in v0.9.
 
         Linear first stage only.  The sigma_tilde conversion (and the
             always-on header line "1 structural-latent unit of gamma =
-            1/sigma_tilde latent-index units") is derived for, and exact
-            with, a LINEAR first stage, where the control function estimates
-            the structural first-stage error.  With firststage(probit),
-            fprobit, or poisson it does NOT apply:  in Monte Carlo
-            simulations (n = 5000, R = 1000 per cell, gamma_true entered in
-            structural units) the structural gamma enters the probit index
-            essentially UNSCALED -- refitting at the raw structural gamma
-            gives Wald coverage of the true APE 0.936 against 0.590 for the
-            refit at gamma/sqrt(1 - rho^2) (binary d, probit first stage,
-            gamma_true = 0.2) and 0.949 against 0.877 (fractional d, fprobit
-            first stage), and the interpolated zero-bias offset lies within
-            5% of the structural gamma in all three generalized-residual
-            designs (binary, fractional, and count d).  So do not use
-            gunits(structural) with those first stages: elicit on the index
-            scale (the default) or on the probability scale (gunits(pr)),
-            which is immune to the two latent scales.  apexog still accepts
-            the combination for backward compatibility but prints a warning
-            line in the results header; nothing else changes.  e(stilde) is
-            then the linear-first-stage formula evaluated on a generalized
-            residual (0.92, 0.92, 0.98 at gamma_true = 0 in those designs),
-            NOT a conversion factor, and should be read as such.  For a 0/1
-            treatment firststage(biprobit) has sigma_tilde = 1 by
-            construction, consistent with this evidence.
+            1/sigma_tilde latent-index units") is derived for a LINEAR first
+            stage (and is exact there only at gamma = 0, see below), where
+            the control function estimates the structural first-stage error.
+            With firststage(probit), fprobit, or poisson it does NOT apply:
+            in Monte Carlo simulations (n = 5000, R = 1000 per cell,
+            gamma_true entered in structural units) the structural gamma
+            enters the probit index essentially UNSCALED -- refitting at the
+            raw structural gamma gives Wald coverage of the true APE 0.936
+            against 0.590 for the refit at gamma/sqrt(1 - rho^2) (binary d,
+            probit first stage, gamma_true = 0.2) and 0.949 against 0.877
+            (fractional d, fprobit first stage), and the interpolated
+            zero-bias offset lies within 5% of the structural gamma in all
+            three generalized-residual designs (binary, fractional, and count
+            d).  So do not use gunits(structural) with those first stages:
+            elicit on the index scale (the default) or on the probability
+            scale (gunits(pr)), which is immune to the two latent scales.
+            apexog still accepts the combination for backward compatibility
+            but prints a warning line in the results header; nothing else
+            changes.  e(stilde) is then the linear-first-stage formula
+            evaluated on a generalized residual (0.92, 0.92, 0.98 at
+            gamma_true = 0 in those designs), NOT a conversion factor, and
+            should be read as such.  For a 0/1 treatment firststage(biprobit)
+            has sigma_tilde = 1 by construction, consistent with this
+            evidence.
 
         For all three settings the conversion is first-order (exact as gamma
             -> 0; m_phi and sigma_tilde are held at their baseline values).
@@ -784,7 +791,7 @@ Stored results
 
     apexog is an estimation command: it posts e(b) (the baseline, gamma = 0,
     target estimates -- one APE per endogenous regressor, or the AIE), e(V)
-    (their full Murphy-Topel delta-method covariance, cross-target terms
+    (their full two-step delta-method covariance, cross-target terms
     included), and e(sample).  test, lincom, estimates store, ... if
     e(sample), and replay all work.  In addition it stores (common to both
     methods):
@@ -855,8 +862,7 @@ Stored results
 
     Matrices (both methods; J = number of targets)
       e(b) / e(V)         baseline (gamma = 0) target estimates and their
-                            Murphy-Topel (biprobit: MLE delta-method)
-                            covariance
+                            two-step (biprobit: MLE delta-method) covariance
       e(baseline_ape_vec) / e(baseline_se_vec)
                             J x 1 baseline estimates and SEs (rows labelled
                             by target)
@@ -884,7 +890,7 @@ Stored results
     Matrices (J = number of targets)
       e(ape_sim)          iterations x J per-draw point APEs/AIEs (prior
                             only)
-      e(se_sim)           iterations x J per-draw Murphy-Topel SEs
+      e(se_sim)           iterations x J per-draw two-step SEs
       e(ape_sim_cnv)      iterations x J convolved draws APE_i + SE_i*eps_i
                             (basis of the headline CI)
       e(gamma_sim)        iterations x k the gamma draws, one column per
@@ -1083,12 +1089,12 @@ Methods and formulas
     The product d*m is a regressor of the outcome equation only.  It is a
     function of the treatment and an exogenous variable, and the treatment is
     modelled jointly with the outcome, so the product needs no first stage or
-    control function of its own (with the control-function engine it does,
-    and that construction has no structural interpretation for a 0/1
-    treatment).  The instruments may include the product of an instrument and
-    the moderator, which then carries its own violation.  The target is the
-    interaction contrast of the average structural function under joint
-    normality:
+    control function of its own (with the control-function engine and the
+    product declared as a second endogenous regressor it gets one, and that
+    construction has no structural interpretation for a 0/1 treatment).  The
+    instruments may include the product of an instrument and the moderator,
+    which then carries its own violation.  The target is the interaction
+    contrast of the average structural function under joint normality:
 
         binary m:  AIE = mean( Phi(eta|1,1) - Phi(eta|1,0) - Phi(eta|0,1) +
         Phi(eta|0,0) )
@@ -1267,7 +1273,24 @@ numerically.
     and continuous-by-binary cases were and are correct.
 
 
+Citation
+
+    If you use apexog, please cite the paper that develops the method:
+
+    Taylor, L., and J. N. Wulff.  2026.  Plausibly Exogenous Instruments in
+        Probit Models: Sensitivity Bounds for Average Partial and Interaction
+        Effects.  arXiv preprint arXiv:2611.23438.
+        https://doi.org/10.48550/arXiv.2611.23438
+
+
 References
+
+    Taylor, L., and J. N. Wulff.  2026.  Plausibly Exogenous Instruments in
+        Probit Models: Sensitivity Bounds for Average Partial and Interaction
+        Effects.  arXiv preprint arXiv:2611.23438.  [The paper behind this
+        command: estimands, the variance of the two-step estimator, coverage
+        of the union and local-to-zero intervals, Monte Carlo evidence and
+        three applications.]
 
     Conley, T. G., C. B. Hansen, and P. E. Rossi.  2012.  Plausibly
         Exogenous.  Review of Economics and Statistics 94: 260-272.

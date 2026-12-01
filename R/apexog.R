@@ -146,7 +146,13 @@
 #'   their robust MLE covariance).  Methods: \code{print}, \code{summary}, \code{coef}, \code{vcov},
 #'   \code{confint}, \code{plot}.
 #'
-#' @references Conley, T. G., Hansen, C. B. and Rossi, P. E. (2012).
+#' @references Taylor, L. and Wulff, J. N. (2026).  Plausibly exogenous
+#'   instruments in probit models: Sensitivity bounds for average partial and
+#'   interaction effects.  arXiv:2611.23438.
+#'   \doi{10.48550/arXiv.2611.23438}.  The paper that develops the method;
+#'   please cite it when you use the package.
+#'
+#'   Conley, T. G., Hansen, C. B. and Rossi, P. E. (2012).
 #'   Plausibly exogenous.  \emph{Review of Economics and Statistics} 94(1),
 #'   260-272.
 #'

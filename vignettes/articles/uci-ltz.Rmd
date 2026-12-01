@@ -25,7 +25,11 @@ and reports the union of the intervals.
 **What it guarantees.** If the true *γ* lies in the range, the union covers
 the true APE with at least the nominal probability, because it contains the
 interval computed at the true *γ*. Nothing is assumed about where in the range
-*γ* lies. The price is width: the union is conservative.
+*γ* lies. The guarantee is a large-sample one, it holds for each fixed true
+violation, and it takes the model itself as given
+([Taylor and Wulff 2026](https://arxiv.org/abs/2611.23438), Proposition 3). It is stated for the union over the whole range, so the grid
+has to be fine enough to find the smallest lower and largest upper limit. The
+price is width: the union is conservative.
 
 **Choosing the range.** Think about the direction of a plausible violation. If
 only a positive direct effect is credible, use a one-sided range:
@@ -54,12 +58,14 @@ then adds to each estimate a normal draw scaled by that refit's standard error
 and reports the percentile interval of these combined draws. This is the
 simulation version of Conley, Hansen and Rossi's equation (7), in which the
 sampling distribution of the estimator and the term due to *γ* are
-independent and add up. In a linear model it reproduces the familiar
-V + AΩA' interval of `plausexog`.
+independent and add up. In a linear model with a Gaussian prior it reproduces
+the familiar V + AΩA' interval of `plausexog` up to simulation error.
 
 **Two intervals.** The headline interval is a confidence interval: as the
 prior shrinks to a point at zero it becomes the ordinary confidence interval at
-*γ* = 0. The prior-only range shows the spread of the point estimates across
+*γ* = 0. Its coverage is an average over the prior as well as over samples: it
+is not a guarantee for every single value of *γ* that the prior allows (Taylor
+and Wulff 2026, Corollary 1). The prior-only range shows the spread of the point estimates across
 the prior, without sampling noise, and shrinks to a single point.
 
 ```{r}
@@ -115,7 +121,7 @@ and the prior-only range a point; as the prior widens, the prior dominates.
 ## Which one?
 
 Use the **union** when you can name a range that you are confident contains the
-violation and you want a guarantee that does not depend on anything else. Use
+violation and you want a guarantee that does not depend on a prior. Use
 the **prior** when you have a view about which violations are more likely than
 others; its interval is narrower, but it is only as good as the prior, including
 the scale on which the prior is stated. Reporting both is often the most

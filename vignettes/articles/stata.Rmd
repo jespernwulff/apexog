@@ -68,14 +68,18 @@ UCI union over gamma grid (11 point(s) per IV):
 
 - **Baseline**: the APE with a valid instrument (*γ* = 0). It equals
   `cfprobit promoted tenure manager (training = subsidy)` followed by
-  `margins, dydx(training)`, point estimate and standard error. The standard
-  error is the Murphy–Topel two-step standard error.
+  `margins, dydx(training)` in its point estimate. The standard error is the
+  two-step one of [Taylor and Wulff (2026)](https://arxiv.org/abs/2611.23438), Proposition 2: the Murphy–Topel
+  correction for the estimated first stage plus the direct dependence of the
+  effect on the first stage. `margins` omits that second term, so its standard
+  error is slightly different (0.008323 here, against 0.008376).
 - **Scale**: one unit of *γ* on the latent index changes the probability of
   promotion by 0.209 per unit of the subsidy, on average. See
   [Which scale for the violation?](gamma-scale.html).
 - **UCI union**: the union of the 95% confidence intervals over the eleven
-  values of *γ*. For any violation in the range the APE lies between 0.097 and
-  0.190.
+  values of *γ*. If the true violation is in the range, the interval from
+  0.097 to 0.190 covers the APE with at least 95% probability in large
+  samples.
 
 apexog is an estimation command. `e(b)` and `e(V)` hold the baseline estimate
 and its variance, so `lincom`, `test` and `estimates store` work; the bounds are
@@ -89,7 +93,7 @@ lincom training
 ------------------------------------------------------------------------------
     promoted | Coefficient  Std. err.      z    P>|z|     [95% conf. interval]
 -------------+----------------------------------------------------------------
-         (1) |   .1444568   .0083227    17.36   0.000     .1281446     .160769
+         (1) |   .1444568   .0083762    17.25   0.000     .1280397    .1608739
 ------------------------------------------------------------------------------
 ```
 
@@ -139,7 +143,8 @@ Prior-only spread of the point APEs (sensitivity band, no sampling noise):
 
 apexog draws *γ* 1,000 times, refits at every draw, and adds each refit's
 sampling noise to its estimate. The **95% CI** accounts for both the
-uncertainty about *γ* and the sampling uncertainty; the **prior-only range**
+uncertainty about *γ* and the sampling uncertainty (its coverage is an
+average over the prior, so it is only as good as the prior); the **prior-only range**
 shows how far the point estimate moves across the prior alone. The draws are
 in `e(gamma_sim)`, the refit estimates in `e(ape_sim)` and the combined draws
 in `e(ape_sim_cnv)`.

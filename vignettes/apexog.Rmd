@@ -69,8 +69,9 @@ The output has three parts.
   [Which scale for the violation?](gamma-scale.html).
 - **UCI union**: the union of the 95% confidence intervals over the eleven
   values of *γ* in the range, and the same range expressed on the exact
-  probability scale. The APE lies between 0.097 and 0.190 for any violation in
-  the range: the effect of training stays positive.
+  probability scale. If the true violation is in the range, the interval from
+  0.097 to 0.190 covers the APE with at least 95% probability in large
+  samples: the effect of training stays positive.
 
 The usual extractor functions work. `coef()` and `vcov()` return the baseline
 estimate and its variance, `confint()` the bounds:
@@ -114,7 +115,8 @@ apexog draws *γ* 1,000 times, refits the model at every draw and adds each
 refit's sampling noise to its estimate (Conley, Hansen and Rossi 2012, eq. 7).
 The **95% CI** is the percentile interval of those draws: a confidence
 interval that accounts for both the uncertainty about *γ* and the sampling
-uncertainty. The **prior-only range** shows how far the point estimate moves
+uncertainty. Its coverage is an average over the prior, so it is only as good
+as the prior ([Taylor and Wulff 2026](https://arxiv.org/abs/2611.23438)). The **prior-only range** shows how far the point estimate moves
 across the prior alone; it is narrower, because it ignores sampling noise.
 `plot(ltz)` shows the distribution of the draws.
 

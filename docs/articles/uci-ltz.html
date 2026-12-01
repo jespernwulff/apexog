@@ -125,7 +125,11 @@ union of the intervals.</p>
 the range, the union covers the true APE with at least the nominal
 probability, because it contains the interval computed at the true
 <em>γ</em>. Nothing is assumed about where in the range <em>γ</em> lies.
-The price is width: the union is conservative.</p>
+The guarantee is a large-sample one, it holds for each fixed true
+violation, and it takes the model itself as given (<a href="https://arxiv.org/abs/2611.23438" class="external-link">Taylor and Wulff 2026</a>,
+Proposition 3). It is stated for the union over the whole range, so the
+grid has to be fine enough to find the smallest lower and largest upper
+limit. The price is width: the union is conservative.</p>
 <p><strong>Choosing the range.</strong> Think about the direction of a
 plausible violation. If only a positive direct effect is credible, use a
 one-sided range:</p>
@@ -156,13 +160,17 @@ normal draw scaled by that refit’s standard error and reports the
 percentile interval of these combined draws. This is the simulation
 version of Conley, Hansen and Rossi’s equation (7), in which the
 sampling distribution of the estimator and the term due to <em>γ</em>
-are independent and add up. In a linear model it reproduces the familiar
-V + AΩA’ interval of <code>plausexog</code>.</p>
+are independent and add up. In a linear model with a Gaussian prior it
+reproduces the familiar V + AΩA’ interval of <code>plausexog</code> up
+to simulation error.</p>
 <p><strong>Two intervals.</strong> The headline interval is a confidence
 interval: as the prior shrinks to a point at zero it becomes the
-ordinary confidence interval at <em>γ</em> = 0. The prior-only range
-shows the spread of the point estimates across the prior, without
-sampling noise, and shrinks to a single point.</p>
+ordinary confidence interval at <em>γ</em> = 0. Its coverage is an
+average over the prior as well as over samples: it is not a guarantee
+for every single value of <em>γ</em> that the prior allows (Taylor and
+Wulff 2026, Corollary 1). The prior-only range shows the spread of the
+point estimates across the prior, without sampling noise, and shrinks to
+a single point.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ltz</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/apexog.html">apexog</a></span><span class="op">(</span><span class="va">f</span>, endog <span class="op">=</span> <span class="va">e</span>, data <span class="op">=</span> <span class="va">promotion</span>, method <span class="op">=</span> <span class="st">"ltz"</span>,</span>
 <span>              mu <span class="op">=</span> <span class="fl">0</span>, omega <span class="op">=</span> <span class="fl">0.0025</span>, iterations <span class="op">=</span> <span class="fl">1000</span>, seed <span class="op">=</span> <span class="fl">101</span>,</span>
@@ -225,8 +233,8 @@ prior dominates.</p>
 </h2>
 <p>Use the <strong>union</strong> when you can name a range that you are
 confident contains the violation and you want a guarantee that does not
-depend on anything else. Use the <strong>prior</strong> when you have a
-view about which violations are more likely than others; its interval is
+depend on a prior. Use the <strong>prior</strong> when you have a view
+about which violations are more likely than others; its interval is
 narrower, but it is only as good as the prior, including the scale on
 which the prior is stated. Reporting both is often the most informative:
 the union shows what the data say under the weakest assumption, the

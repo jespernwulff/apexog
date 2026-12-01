@@ -1,6 +1,34 @@
 bibentry(
+  bibtype = "Misc",
+  key = "taylor_wulff_2026",
+  header = "To cite apexog in publications, please cite the paper that develops the method:",
+  author = c(person("Luke", "Taylor"), person("Jesper N.", "Wulff")),
+  title = "Plausibly Exogenous Instruments in Probit Models: Sensitivity Bounds for Average Partial and Interaction Effects",
+  year = "2026",
+  howpublished = "arXiv preprint arXiv:2611.23438 [econ.EM]",
+  doi = "10.48550/arXiv.2611.23438",
+  url = "https://arxiv.org/abs/2611.23438",
+  textVersion = paste0(
+    "Taylor, L., & Wulff, J. N. (2026). Plausibly exogenous instruments in ",
+    "probit models: Sensitivity bounds for average partial and interaction ",
+    "effects. arXiv:2611.23438. https://doi.org/10.48550/arXiv.2611.23438")
+)
+
+bibentry(
+  bibtype = "Manual",
+  key = "apexog",
+  header = "To cite the software itself, please use:",
+  author = person("Jesper N.", "Wulff"),
+  title = "apexog: Plausibly Exogenous Bounds for Average Partial Effects in Binary-Outcome IV Models",
+  year = "2026",
+  note = "R package and Stata command, version 0.22.0",
+  url = "https://jespernwulff.github.io/apexog/"
+)
+
+bibentry(
   bibtype = "Article",
-  header = "To cite the method apexog implements, please use:",
+  key = "conley_hansen_rossi_2012",
+  header = "The framework that the paper and apexog extend is due to:",
   author = c(person("Timothy G.", "Conley"), person("Christian B.", "Hansen"),
              person("Peter E.", "Rossi")),
   title = "Plausibly Exogenous",
@@ -10,14 +38,4 @@ bibentry(
   number = "1",
   pages = "260--272",
   doi = "10.1162/REST_a_00139"
-)
-
-bibentry(
-  bibtype = "Manual",
-  header = "To cite the software, please use:",
-  author = person("Jesper N.", "Wulff"),
-  title = "apexog: Plausibly Exogenous Bounds for Average Partial Effects in Binary-Outcome IV Models",
-  year = "2026",
-  note = "R package and Stata command, version 0.22.0",
-  url = "https://jespernwulff.github.io/apexog/"
 )

@@ -18,13 +18,16 @@ two estimators.
 Stata `firststage(probit)` or the `i.` prefix, `(i.certified = subsidy)`). The
 control function is the generalized residual of the first-stage probit. This is
 the estimator of Stata's `cfprobit` with a probit first stage, and apexog
-reproduces it exactly, standard error included.
+reproduces its point estimate exactly. The standard error differs slightly
+from that of `margins` after `cfprobit`, because apexog adds the effect's
+direct dependence on the estimated first stage, which `margins` omits (a
+ratio of 0.999 in the validation design of Taylor and Wulff 2026).
 
 **Recursive bivariate probit** (`firststage = "biprobit"`). The outcome and the
 treatment are fitted jointly by maximum likelihood under bivariate normality of
 their errors, with the violation as an offset in the outcome equation. There is
-no generated regressor, so the standard errors are ordinary maximum-likelihood
-ones. The output also reports the estimated error correlation ρ.
+no generated regressor, so the standard errors are the maximum-likelihood ones
+(robust, or cluster-robust). The output also reports the estimated error correlation ρ.
 
 A linear first stage is not a third route to a causal estimate. A 0/1
 treatment cannot have the normal linear first stage the control-function model
@@ -51,8 +54,9 @@ bp$rho
 
 **Which one?** The two rest on different assumptions, and neither set nests the
 other (Wooldridge 2014). The control function is consistent under Wooldridge's
-sufficiency assumption, that the outcome error depends on the instrument and
-the treatment only through the generalized residual. It is only an
+sufficiency assumption, that the outcome error depends on the instrument, the
+controls and the treatment only through the generalized residual, together
+with a probit form for the outcome given that residual. It is only an
 approximation when the errors are jointly normal, the model the bivariate
 probit assumes. The approximation error grows with the correlation of the
 errors. In a large simulation (*N* = 400,000, true effect 0.211) the two-step
@@ -67,8 +71,8 @@ estimate was:
 So when you maintain joint normality of the outcome and treatment errors, use
 the bivariate probit. apexog prints a note whenever a generalized-residual
 control function is in use. The same caveat applies to fractional
-(`"fprobit"`) and count (`"poisson"`) treatments, for which no exact
-alternative is available. The bivariate probit handles one endogenous
+(`"fprobit"`) and count (`"poisson"`) treatments, for which apexog has no
+exact alternative. The bivariate probit handles one endogenous
 regressor; its target is the average partial effect or, with a moderator, the
 average interaction effect (see below).
 
@@ -183,6 +187,14 @@ Radean, M. (2023). ginteff: A generalized command for computing interaction
 effects. *Stata Journal*, 23(2), 301–335.
 <https://doi.org/10.1177/1536867X231175253>
 
+Taylor, L., & Wulff, J. N. (2026). Plausibly exogenous instruments in probit
+models: Sensitivity bounds for average partial and interaction effects.
+*arXiv preprint* arXiv:2611.23438. <https://doi.org/10.48550/arXiv.2611.23438>
+
 Wooldridge, J. M. (2014). Quasi-maximum likelihood estimation and testing for
 nonlinear models with endogenous explanatory variables. *Journal of
 Econometrics*, 182(1), 226–234. <https://doi.org/10.1016/j.jeconom.2014.04.020>
+
+Wooldridge, J. M. (2015). Control function methods in applied econometrics.
+*Journal of Human Resources*, 50(2), 420–445.
+<https://doi.org/10.3368/jhr.50.2.420>

@@ -192,8 +192,9 @@ line converts to the structural latent scale. See <a href="gamma-scale.html">Whi
 <li>
 <strong>UCI union</strong>: the union of the 95% confidence
 intervals over the eleven values of <em>γ</em> in the range, and the
-same range expressed on the exact probability scale. The APE lies
-between 0.097 and 0.190 for any violation in the range: the effect of
+same range expressed on the exact probability scale. If the true
+violation is in the range, the interval from 0.097 to 0.190 covers the
+APE with at least 95% probability in large samples: the effect of
 training stays positive.</li>
 </ul>
 <p>The usual extractor functions work. <code><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef()</a></code> and
@@ -261,10 +262,13 @@ normal with mean 0 and variance 0.0025 (standard deviation 0.05):</p>
 and adds each refit’s sampling noise to its estimate (Conley, Hansen and
 Rossi 2012, eq. 7). The <strong>95% CI</strong> is the percentile
 interval of those draws: a confidence interval that accounts for both
-the uncertainty about <em>γ</em> and the sampling uncertainty. The
-<strong>prior-only range</strong> shows how far the point estimate moves
-across the prior alone; it is narrower, because it ignores sampling
-noise. <code>plot(ltz)</code> shows the distribution of the draws.</p>
+the uncertainty about <em>γ</em> and the sampling uncertainty. Its
+coverage is an average over the prior, so it is only as good as the
+prior (<a href="https://arxiv.org/abs/2611.23438" class="external-link">Taylor and Wulff
+2026</a>). The <strong>prior-only range</strong> shows how far the point
+estimate moves across the prior alone; it is narrower, because it
+ignores sampling noise. <code>plot(ltz)</code> shows the distribution of
+the draws.</p>
 <p>R and Stata use different random-number generators, so the two LTZ
 intervals agree only up to simulation error. To reproduce a Stata run
 exactly, pass its draws, <code>e(gamma_sim)</code>, as

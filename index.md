@@ -3,7 +3,7 @@
 <div class="apx-hero">
 <p class="apx-kicker">R package &middot; Stata command</p>
 <p class="apx-question">How large would a violation of the exclusion restriction have to be before the average partial effect from your probit changes sign, or stops being significant?</p>
-<p>apexog answers that question for instrumental-variables models with a binary outcome. It carries the plausibly exogenous framework of Conley, Hansen and Rossi (2012) from linear 2SLS coefficients to average partial effects and average interaction effects on the probability scale, estimated by a control-function probit or by a recursive bivariate probit.</p>
+<p>apexog answers that question for instrumental-variables models with a binary outcome. It carries the plausibly exogenous framework of Conley, Hansen and Rossi (2012) from linear 2SLS coefficients to average partial effects and average interaction effects on the probability scale, estimated by a control-function probit or by a recursive bivariate probit. The method is developed in <a href="https://arxiv.org/abs/2611.23438">Taylor and Wulff (2026)</a>.</p>
 <div class="apx-buttons">
 <a class="btn btn-light" href="articles/apexog.html">Get started in R</a>
 <a class="btn btn-light" href="articles/stata.html">Get started in Stata</a>
@@ -17,14 +17,14 @@ An instrument *z* is valid if it moves the endogenous regressor *d* and has no d
 
 $$y^* = x'\beta + d\,\delta + z'\gamma + \varepsilon, \qquad y = 1[y^* > 0].$$
 
-With *γ* = 0 this is the usual model. apexog asks what the average partial effect (APE) of *d* on the probability that *y* = 1 would be for other values of *γ*. At each assumed violation it refits the model with *z'γ* as an offset in the latent index and recomputes the APE and its standard error: two-step (Murphy and Topel 1985) standard errors for the control-function probit, maximum-likelihood standard errors for the bivariate probit. The results are summarized in one of two ways:
+With *γ* = 0 this is the usual model. apexog asks what the average partial effect (APE) of *d* on the probability that *y* = 1 would be for other values of *γ*. At each assumed violation it refits the model with *z'γ* as an offset in the latent index and recomputes the APE and its standard error: two-step standard errors for the control-function probit (the Murphy and Topel 1985 correction for the estimated first stage plus the direct dependence of the effect on the first stage), maximum-likelihood standard errors for the bivariate probit. The results are summarized in one of two ways:
 
-- **Union of confidence intervals** (`uci`). You give a range for *γ*. The union of the confidence intervals over that range covers the APE with at least the nominal probability as long as the true *γ* lies in the range.
-- **Local to zero** (`ltz`). You give a prior for *γ*. Each draw from the prior is refitted, and the reported interval combines the spread that the prior induces with the sampling uncertainty of each refit.
+- **Union of confidence intervals** (`uci`). You give a range for *γ*. The union of the confidence intervals over that range covers the APE with at least the nominal probability in large samples, as long as the true *γ* lies in the range.
+- **Local to zero** (`ltz`). You give a prior for *γ*. Each draw from the prior is refitted, and the reported interval combines the spread that the prior induces with the sampling uncertainty of each refit. Its coverage is an average over the prior.
 
 ## Why a probit version?
 
-The existing implementation of Conley, Hansen and Rossi's methods, `plausexog` (Clarke and Matta 2018), works with 2SLS. In a linear model a direct effect *z'γ* can simply be subtracted from the outcome before re-estimating. With a binary outcome that is not possible, because the violation acts on the latent index, not on the observed 0/1 outcome. Running 2SLS on the binary outcome turns the problem into a linear probability model, with a different target and a violation stated on a different scale. apexog keeps the nonlinear model: the violation shifts the latent index, and the target remains the average partial effect on the probability scale. You can still state the violation in probability points, the scale `plausexog` uses for a binary outcome, so the two can be compared for the same belief.
+The existing implementation of Conley, Hansen and Rossi's methods, `plausexog` (Clarke and Matta 2018), works with 2SLS. In a linear model a direct effect *z'γ* can simply be subtracted from the outcome before re-estimating. With a binary outcome that is not possible, because the violation acts on the latent index, not on the observed 0/1 outcome. Running 2SLS on the binary outcome turns the problem into a linear probability model, with a violation stated on a different scale and a target that equals the average partial effect only under special conditions (for example a Gaussian instrument). apexog keeps the nonlinear model: the violation shifts the latent index, and the target remains the average partial effect on the probability scale. You can still state the violation in probability points, the scale `plausexog` uses for a binary outcome, so the two can be compared for the same belief.
 
 ## Install {.tabset .tabset-pills}
 
@@ -104,7 +104,7 @@ UCI union over gamma grid (11 point(s) per IV):
 
 ## Reading the result
 
-Without a violation, an extra unit of training raises the probability of promotion by 0.144 on average (standard error 0.008). If the subsidy's direct effect could be anywhere between −0.10 and 0.10 on the latent index (about ±2 percentage points on the probability scale, as the "exact Pr scale" line shows), the effect lies between 0.097 and 0.190 with at least 95% confidence. It stays clearly positive. R and Stata analyse the same file and print the same numbers.
+Without a violation, an extra unit of training raises the probability of promotion by 0.144 on average (standard error 0.008). If the subsidy's direct effect could be anywhere between −0.10 and 0.10 on the latent index (about ±2 percentage points on the probability scale, as the "exact Pr scale" line shows), the interval from 0.097 to 0.190 covers the effect with at least 95% confidence. It stays clearly positive. R and Stata analyse the same file and print the same numbers.
 
 ## What you get
 
@@ -114,7 +114,7 @@ Without a violation, an extra unit of training raises the probability of promoti
 <div class="apx-card"><h4>A range or a prior</h4><p>The union of confidence intervals over a range for the violation, or the local-to-zero interval under a Gaussian, uniform, other or user-supplied prior, with a sweep over prior widths.</p></div>
 <div class="apx-card rust"><h4>Three scales for the violation</h4><p>State the violation on the latent index, in probability points, or on the structural latent scale, and see its exact effect on the probability scale at every refit.</p></div>
 <div class="apx-card"><h4>The inference you need</h4><p>Robust or cluster-robust standard errors, several instruments and several endogenous regressors.</p></div>
-<div class="apx-card rust"><h4>One method, two languages</h4><p>The R package is a port of the Stata command and is tested against it on 29 specifications; on the same data the two agree to about seven significant digits.</p></div>
+<div class="apx-card rust"><h4>One method, two languages</h4><p>The R package is a port of the Stata command and is tested against it on 33 specifications; on the same data the two agree to about seven significant digits.</p></div>
 </div>
 
 ## Where to go from here
@@ -127,10 +127,27 @@ Without a violation, an extra unit of training raises the probability of promoti
 
 ## Citation
 
-If you use apexog, please cite the method it implements and the software:
+If you use apexog, please cite the paper that develops the method:
 
-Conley, T. G., Hansen, C. B., & Rossi, P. E. (2012). Plausibly exogenous. *Review of Economics and Statistics*, 94(1), 260–272. <https://doi.org/10.1162/REST_a_00139>
+Taylor, L., & Wulff, J. N. (2026). Plausibly exogenous instruments in probit models: Sensitivity bounds for average partial and interaction effects. *arXiv preprint* arXiv:2611.23438. <https://doi.org/10.48550/arXiv.2611.23438>
 
-Wulff, J. N. (2026). *apexog: Plausibly exogenous bounds for average partial effects in binary-outcome IV models.* R package and Stata command, version 0.20.1. <https://jespernwulff.github.io/apexog/>
+```bibtex
+@misc{taylor_wulff_2026,
+  author        = {Taylor, Luke and Wulff, Jesper N.},
+  title         = {Plausibly Exogenous Instruments in Probit Models: Sensitivity Bounds for Average Partial and Interaction Effects},
+  year          = {2026},
+  eprint        = {2611.23438},
+  archivePrefix = {arXiv},
+  primaryClass  = {econ.EM},
+  doi           = {10.48550/arXiv.2611.23438},
+  url           = {https://arxiv.org/abs/2611.23438}
+}
+```
 
-The two-step standard errors follow Murphy, K. M., & Topel, R. H. (1985). Estimation and inference in two-step econometric models. *Journal of Business & Economic Statistics*, 3(4), 370–379. <https://doi.org/10.1080/07350015.1985.10509471>. The linear-model version of the method is `plausexog`: Clarke, D., & Matta, B. (2018). Practical considerations for questionable IVs. *Stata Journal*, 18(3), 663–691. <https://doi.org/10.1177/1536867X1801800308>.
+The paper gives the estimands, the variance of the two-step estimator, the coverage results for both intervals, the Monte Carlo evidence and three applications. To cite the software itself as well:
+
+Wulff, J. N. (2026). *apexog: Plausibly exogenous bounds for average partial effects in binary-outcome IV models.* R package and Stata command, version 0.22.0. <https://jespernwulff.github.io/apexog/>
+
+The framework that the paper extends is due to Conley, T. G., Hansen, C. B., & Rossi, P. E. (2012). Plausibly exogenous. *Review of Economics and Statistics*, 94(1), 260–272. <https://doi.org/10.1162/REST_a_00139>
+
+The two-step standard errors build on Murphy, K. M., & Topel, R. H. (1985). Estimation and inference in two-step econometric models. *Journal of Business & Economic Statistics*, 3(4), 370–379. <https://doi.org/10.1080/07350015.1985.10509471>. The linear-model version of the method is `plausexog`: Clarke, D., & Matta, B. (2018). Practical considerations for questionable IVs. *Stata Journal*, 18(3), 663–691. <https://doi.org/10.1177/1536867X1801800308>.

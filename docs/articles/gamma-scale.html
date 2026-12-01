@@ -217,11 +217,14 @@ grid point:</p>
 <p>The conversions are not cosmetic. If you have a belief on the
 structural scale and enter it as if it were on the index, the violation
 you assume is too small by the factor σ̃. Under the local-to-zero method
-the interval is then too narrow: with a wide prior its coverage
-approaches 2Φ(<em>z</em> σ̃) − 1 instead of the nominal level (about 0.88
-instead of 0.95 at an endogeneity correlation of 0.6 in simulations).
-Stating the belief in probability points avoids the question of which
-latent scale is meant.</p>
+the interval is then too narrow: with a wide Gaussian prior and a
+continuous treatment its coverage approaches 2Φ(<em>z</em> σ̃) − 1
+instead of the nominal level (about 0.88 instead of 0.95 at an
+endogeneity correlation of 0.6, in theory and in simulations; <a href="https://arxiv.org/abs/2611.23438" class="external-link">Taylor and Wulff 2026</a>,
+Proposition 5). Other prior shapes lose a different amount: a uniform
+prior at the same correlation falls to about 0.76. Stating the belief in
+probability points avoids the question of which latent scale is
+meant.</p>
 </div>
 <div class="section level2">
 <h2 id="exact-probability-scale">Exact probability scale<a class="anchor" aria-label="anchor" href="#exact-probability-scale"></a>
@@ -235,12 +238,14 @@ instrument’s violation in the model refitted at that violation:</p>
 outcome when the instrument switches from 0 to 1;</li>
 <li>for any other instrument, the average derivative, mean φ(η)·γ.</li>
 </ul>
-<p>The two agree for small violations. They can differ by several
-percent for a large violation of a 0/1 instrument when the outcome is
-close to 0 or 1. With a linear first stage, as many instruments as
-endogenous regressors and a continuous instrument they coincide exactly,
-as in the example above. The values are printed beside each range
-(“exact Pr scale”) and stored in <code>grid_pr</code> (UCI) and
+<p>The two agree for small violations. For a 0/1 instrument they can
+differ by about 10% when the outcome is close to 0 or 1, even at a
+violation of two or three probability points (4% to 13% in the
+Catholic-schooling application of Taylor and Wulff 2026, where 93% of
+the outcomes are ones). With a linear first stage, as many instruments
+as endogenous regressors and a continuous instrument they coincide
+exactly, as in the example above. The values are printed beside each
+range (“exact Pr scale”) and stored in <code>grid_pr</code> (UCI) and
 <code>sims$gamma_pr</code> (LTZ); in Stata in <code>e(grid_pr)</code>
 and <code>e(gamma_pr_sim)</code>.</p>
 </div>
