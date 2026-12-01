@@ -188,7 +188,7 @@ outcome index.
   \item{\code{method = "ltz"}}{Local-to-zero: \eqn{\gamma} is drawn from a
     prior, the model is refit per draw, and the reported interval is the
     percentile interval of the refit estimates convolved with their sampling
-    noise (CHR 2012, eq. 7).  The prior-only spread is reported as well.}
+    noise (the local-to-zero approximation of CHR 2012).  The prior-only spread is reported as well.}
 }
 
 This is an R port of the Stata command \code{apexog} (v0.22.0); results agree

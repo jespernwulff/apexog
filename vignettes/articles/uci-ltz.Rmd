@@ -56,7 +56,8 @@ You give a prior for *γ*. apexog draws from it `iterations` times (default
 1,000), refits at every draw, and records the APE and its standard error. It
 then adds to each estimate a normal draw scaled by that refit's standard error
 and reports the percentile interval of these combined draws. This is the
-simulation version of Conley, Hansen and Rossi's equation (7), in which the
+simulation version of Conley, Hansen and Rossi's local-to-zero approximation
+(equation (7) of their 2008 working paper), in which the
 sampling distribution of the estimator and the term due to *γ* are
 independent and add up. In a linear model with a Gaussian prior it reproduces
 the familiar V + AΩA' interval of `plausexog` up to simulation error.

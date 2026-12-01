@@ -294,14 +294,15 @@ Description
         for each draw, and convolves each point APE with its sampling noise:
         APE*_i = APE_i + SE_i * eps_i, eps_i ~ N(0,1).  The reported interval
         is the percentile interval of the CONVOLVED draws -- the simulation
-        implementation of CHR (2012) eq. (7), where the estimator's sampling
+        implementation of the local-to-zero approximation of CHR (2012; eq.
+        (7) of their 2008 working paper), where the estimator's sampling
         distribution and the exogeneity-error term A*gamma are independent
         and must be added (in the linear model this is the familiar V +
         A*Omega*A' interval reported by plausexog).  As omega -&gt; 0 the LTZ
-        interval converges to the baseline gamma = 0 confidence interval,
-        never below it.  The prior-only spread of the point APEs (no sampling
-        noise) is also displayed, as a sensitivity band, and returned in
-        e(lo_prior_vec)/e(hi_prior_vec).
+        interval converges to the baseline gamma = 0 confidence interval, up
+        to the simulation error of a finite number of draws.  The prior-only
+        spread of the point APEs (no sampling noise) is also displayed, as a
+        sensitivity band, and returned in e(lo_prior_vec)/e(hi_prior_vec).
 
     Standard errors are two-step: the Murphy-Topel sandwich for the probit
     coefficients (Murphy &amp; Topel 1985) plus the direct dependence of the
@@ -364,13 +365,14 @@ Options
             gunits(structural) is accepted and identical to the default for
             this engine (sigma_tilde = 1).
 
-    Which one for a binary treatment?  probit reproduces cfprobit exactly and
-    relies on Wooldridge's sufficiency assumption D(eps | z, d) = D(eps |
-    GR); biprobit relies on joint normality of the outcome and treatment
-    errors.  Neither set of assumptions nests the other (Wooldridge 2014).
-    Under joint normality the two-step APE is biased, and increasingly so in
-    the error correlation (the large-N table under Methods), so when that is
-    the maintained model prefer biprobit.  The results header prints a note
+    Which one for a binary treatment?  probit reproduces the cfprobit
+    estimator and relies on Wooldridge's sufficiency assumption D(eps | z, d)
+    = D(eps | GR), together with a probit form for the outcome given GR;
+    biprobit relies on joint normality of the outcome and treatment errors.
+    Neither set of assumptions nests the other (Wooldridge 2014).  Under
+    joint normality the two-step APE is biased, and increasingly so in the
+    error correlation (the large-N table under Methods), so when that is the
+    maintained model prefer biprobit.  The results header prints a note
     whenever a generalized-residual first stage is in use.  A linear first
     stage is not a third route to a causal estimate for a binary treatment: a
     0/1 variable cannot have the normal linear first stage the
@@ -830,9 +832,10 @@ Input requirements and limitations
             firststage(probit), fprobit, or poisson the control function is
             Wooldridge's (2014, 2015) generalized residual.  It is consistent
             for the APE under his sufficiency assumption D(eps | z, d) =
-            D(eps | GR), which does NOT hold under joint normality of the
-            structural errors; there the two-step APE is biased, increasingly
-            so in the endogeneity correlation (-2.7%, -11.6%, -50.6% at error
+            D(eps | GR) and a probit form for the outcome given GR, which
+            does NOT hold under joint normality of the structural errors;
+            there the two-step APE is biased, increasingly so in the
+            endogeneity correlation (-2.7%, -11.6%, -50.6% at error
             correlations 0.3, 0.5, 0.8 in the large-N check under Methods and
             formulas).  apexog reproduces cfprobit exactly, so this is a
             property of the estimator, not of the implementation.  For a 0/1
@@ -1118,26 +1121,26 @@ Methods and formulas
 
         D(eps | z, d) = D(eps | GR)
 
-    (Wooldridge 2015, eq. 53 and the text around it on p. 442; Wooldridge
-    2014, the discussion following his eq. 66).  That assumption is NOT
-    implied by joint normality of the structural errors (eps, v):
-    conditioning on the binary d rather than on v leaves Var(eps | d, z)
-    heteroskedastic and eps | d, z non-normal, so the probit in (x, d, GR) is
-    misspecified there.  Wooldridge (2014) is explicit that with a binary
-    endogenous regressor the control-function approach uses "different
-    parametric assumptions than those used in the bivariate probit model --
-    and neither set subsumes the other", and that the model should be viewed
-    "only as an approximation"; Wooldridge (2015, p. 442) adds that under the
-    bivariate-probit assumptions "there is no known CF method that
-    consistently estimates the parameters"; [R] cfprobit (Example 2) says
-    that with a probit first stage one has "moved away from a structural
-    model" and defers to Wooldridge (2015) for when the APEs are "valid, or
-    approximately valid".  Because apexog reproduces cfprobit exactly, the
-    property is inherited.  Its size is not academic.  In the
-    bivariate-normal design of the validation suite (y* = -0.2 + 0.6 d + 0.5
-    x + z'gamma + eps, d = 1[0.8 z + 0.4 x + v &gt; 0], x, z, v standard normal,
-    corr(eps, v) = rho, gamma = 0, N = 400,000; true discrete-change APE
-    0.21065):
+    together with a probit form for Pr(y = 1 | x, d, GR) (Wooldridge 2015,
+    eq. 53 and the text around it on p. 442; Wooldridge 2014, the discussion
+    following his eq. 66).  That assumption is NOT implied by joint normality
+    of the structural errors (eps, v): conditioning on the binary d rather
+    than on v leaves Var(eps | d, z) heteroskedastic and eps | d, z
+    non-normal, so the probit in (x, d, GR) is misspecified there.
+    Wooldridge (2014) is explicit that with a binary endogenous regressor the
+    control-function approach uses "different parametric assumptions than
+    those used in the bivariate probit model -- and neither set subsumes the
+    other", and that the model should be viewed "only as an approximation";
+    Wooldridge (2015, p. 442) adds that under the bivariate-probit
+    assumptions "there is no known CF method that consistently estimates the
+    parameters"; [R] cfprobit (Example 2) says that with a probit first stage
+    one has "moved away from a structural model" and defers to Wooldridge
+    (2015) for when the APEs are "valid, or approximately valid".  Because
+    apexog reproduces cfprobit exactly, the property is inherited.  Its size
+    is not academic.  In the bivariate-normal design of the validation suite
+    (y* = -0.2 + 0.6 d + 0.5 x + z'gamma + eps, d = 1[0.8 z + 0.4 x + v &gt; 0],
+    x, z, v standard normal, corr(eps, v) = rho, gamma = 0, N = 400,000; true
+    discrete-change APE 0.21065):
 
         rho = 0.3:  GR-CF two-step APE 0.20488 (bias -2.7%) recursive
         bivariate probit 0.21071 (+0.0%)
@@ -1239,14 +1242,14 @@ Methods and formulas
     probability-point scale (gunits(pr)) uses m_phi from the outcome equation
     as usual.
 
-    LTZ interval construction.  CHR (2012) eq. (7) approximates the
-    estimator's distribution as the INDEPENDENT sum of its sampling
-    distribution and the exogeneity-error term: betahat ~ N(beta, V) +
-    A*gamma, gamma ~ F.  apexog implements the simulation form of this on the
-    APE/AIE scale:  each draw refits the probit at gamma_i (giving the
-    bias-adjusted point estimate APE_i, the nonlinear analog of betahat -
-    A*gamma_i, with Murphy-Topel SE_i), and the sampling-noise term is then
-    convolved in:
+    LTZ interval construction.  The local-to-zero approximation of CHR (2012;
+    eq. (7) of their 2008 working paper) treats the estimator's distribution
+    as approximately the INDEPENDENT sum of its sampling distribution and the
+    exogeneity-error term: betahat ~ N(beta, V) + A*gamma, gamma ~ F.  apexog
+    implements the simulation form of this on the APE/AIE scale:  each draw
+    refits the probit at gamma_i (giving the bias-adjusted point estimate
+    APE_i, the nonlinear analog of betahat - A*gamma_i, with Murphy-Topel
+    SE_i), and the sampling-noise term is then convolved in:
 
         APE*_i = APE_i + SE_i * eps_i, eps_i ~ N(0,1) independent of gamma_i
 

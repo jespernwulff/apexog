@@ -112,7 +112,9 @@ ltz
 ```
 
 apexog draws *γ* 1,000 times, refits the model at every draw and adds each
-refit's sampling noise to its estimate (Conley, Hansen and Rossi 2012, eq. 7).
+refit's sampling noise to its estimate (the local-to-zero approximation of
+Conley, Hansen and Rossi 2012; the output cites it by its equation number in
+their 2008 working paper).
 The **95% CI** is the percentile interval of those draws: a confidence
 interval that accounts for both the uncertainty about *γ* and the sampling
 uncertainty. Its coverage is an average over the prior, so it is only as good

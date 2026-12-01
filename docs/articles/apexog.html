@@ -259,16 +259,16 @@ normal with mean 0 and variance 0.0025 (standard deviation 0.05):</p>
 <span><span class="co">#&gt;     APE(training)      95% range = [0.116818, 0.172106]</span></span>
 <span><span class="co">#&gt; ------------------------------------------------------------------------------</span></span></code></pre></div>
 <p>apexog draws <em>γ</em> 1,000 times, refits the model at every draw
-and adds each refit’s sampling noise to its estimate (Conley, Hansen and
-Rossi 2012, eq. 7). The <strong>95% CI</strong> is the percentile
-interval of those draws: a confidence interval that accounts for both
-the uncertainty about <em>γ</em> and the sampling uncertainty. Its
-coverage is an average over the prior, so it is only as good as the
-prior (<a href="https://arxiv.org/abs/2611.23438" class="external-link">Taylor and Wulff
-2026</a>). The <strong>prior-only range</strong> shows how far the point
-estimate moves across the prior alone; it is narrower, because it
-ignores sampling noise. <code>plot(ltz)</code> shows the distribution of
-the draws.</p>
+and adds each refit’s sampling noise to its estimate (the local-to-zero
+approximation of Conley, Hansen and Rossi 2012; the output cites it by
+its equation number in their 2008 working paper). The <strong>95%
+CI</strong> is the percentile interval of those draws: a confidence
+interval that accounts for both the uncertainty about <em>γ</em> and the
+sampling uncertainty. Its coverage is an average over the prior, so it
+is only as good as the prior (<a href="https://arxiv.org/abs/2611.23438" class="external-link">Taylor and Wulff 2026</a>). The
+<strong>prior-only range</strong> shows how far the point estimate moves
+across the prior alone; it is narrower, because it ignores sampling
+noise. <code>plot(ltz)</code> shows the distribution of the draws.</p>
 <p>R and Stata use different random-number generators, so the two LTZ
 intervals agree only up to simulation error. To reproduce a Stata run
 exactly, pass its draws, <code>e(gamma_sim)</code>, as
