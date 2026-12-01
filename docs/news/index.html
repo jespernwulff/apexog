@@ -10,7 +10,7 @@
     
     <a class="navbar-brand me-2" href="../index.html">apexog</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.1</small>
 
     
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -68,6 +68,12 @@
       <small>Source: <a href="https://github.com/jespernwulff/apexog/blob/HEAD/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.22.1" id="apexog-0221">apexog 0.22.1<a class="anchor" aria-label="anchor" href="#apexog-0221"></a></h2>
+<ul><li>The paper to cite is Taylor and Wulff (2026), “Plausibly Exogenous Instruments in Probit Models: Sensitivity Bounds for Average Partial and Interaction Effects”, arXiv:2611.23438. <code>citation("apexog")</code> returns it first.</li>
+<li>Display only, no numeric change: the header printed by <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> names the method and that paper instead of “CHR 2012”, and the local-to-zero interval line no longer carries an equation number. Mirrors Stata apexog 0.22.1.</li>
+<li>Documentation aligned with the paper: the standard error of the control-function estimator is described as the two-step one (Murphy-Topel term plus the direct first-stage term), the coverage statements for the union and local-to-zero intervals carry their conditions, and the scale guide states when the wide-prior coverage formula applies.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.22.0" id="apexog-0220">apexog 0.22.0<a class="anchor" aria-label="anchor" href="#apexog-0220"></a></h2>
 <ul><li>

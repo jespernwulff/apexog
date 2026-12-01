@@ -30,10 +30,10 @@
 print.apexog <- function(x, ...) {
   hr <- strrep("-", 78)
   what <- if (x$target == "aie") "AIE" else "APE"
-  meth <- if (x$method == "uci") "UCI method" else
-    paste0("LTZ method, ", x$prior$type, " prior")
+  meth <- if (x$method == "uci") "UCI" else
+    paste0("LTZ, ", x$prior$type, " prior")
   cat(hr, "\n", sep = "")
-  cat("Plausibly-exogenous ", what, " bounds (CHR 2012, ", meth, ")\n", sep = "")
+  cat("Plausibly-exogenous ", what, " bounds (", meth, "; Taylor & Wulff 2026)\n", sep = "")
   if (x$estimator == "biprobit") {
     cat("Estimator: biprobit (recursive bivariate probit, MLE)  |  SE: delta method  |  N = ",
         x$N, "\n", sep = "")
@@ -157,7 +157,7 @@ print.apexog <- function(x, ...) {
     }
     cat("    iterations = ", x$iterations, if (x$n_failed > 0)
       paste0("  (", x$n_failed, " failed, excluded)"), "\n", sep = "")
-    cat("\nLTZ ", lvl, "% interval (sampling noise convolved with the prior; CHR 2012 eq. 7):\n",
+    cat("\nLTZ ", lvl, "% interval (sampling noise convolved with the prior):\n",
         sep = "")
     bl <- x$bounds
     for (i in seq_len(nrow(bl))) {

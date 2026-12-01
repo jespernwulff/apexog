@@ -37,7 +37,7 @@
     
     <a class="navbar-brand me-2" href="../index.html">apexog</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.1</small>
 
     
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -111,7 +111,7 @@
     
 <p>This page runs a first analysis of the example data with the Stata
 command. The <a href="apexog.html">R version</a> runs the same analysis
-on the same file. The output below comes from apexog 0.22.0 in StataNow
+on the same file. The output below comes from apexog 0.22.1 in StataNow
 19.5 (<code>data-raw/site_examples.do</code> in the R package’s
 repository).</p>
 <div class="section level2">
@@ -151,7 +151,7 @@ parentheses. Here the subsidy’s direct effect is assumed to lie between
 <pre class="stata-output"><code>Running UCI grid: 11 point(s) per instrument, 1 instrument(s), 11 total grid point(s).
 
 ------------------------------------------------------------------------------
-Plausibly-exogenous APE bounds (CHR 2012, UCI method)
+Plausibly-exogenous APE bounds (UCI; Taylor &amp; Wulff 2026)
 Estimator: cfprobit  |  First stage: linear  |  SE: two-step  |  N = 4000
 Endogenous: training
 Target:    APE of every endogenous regressor (default)
@@ -216,7 +216,7 @@ stays above zero:</p>
 normal with mean 0 and variance 0.0025:</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>apexog ltz promoted tenure manager (training = subsidy), mu(0) omega(0.0025) iterations(1000) <span class="dv">seed</span>(101)</span></code></pre></div>
 <pre class="stata-output"><code>------------------------------------------------------------------------------
-Plausibly-exogenous APE bounds (CHR 2012, LTZ method, gaussian prior)
+Plausibly-exogenous APE bounds (LTZ, gaussian prior; Taylor &amp; Wulff 2026)
 Estimator: cfprobit  |  First stage: linear  |  SE: two-step  |  N = 4000
 Endogenous: training
 Target:    APE of every endogenous regressor (default)
@@ -232,7 +232,7 @@ LTZ prior:
       exact Pr scale of the draws: mean  0.0002, sd  0.0101
     iterations         = 1000
 
-LTZ 95% intervals (sampling noise convolved with prior; CHR 2012 eq. 7):
+LTZ 95% intervals (sampling noise convolved with the prior):
     APE(training) 95% CI = [ 0.109099,  0.176167]
 
 Prior-only spread of the point APEs (sensitivity band, no sampling noise):

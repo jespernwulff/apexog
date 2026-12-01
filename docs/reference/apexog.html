@@ -28,7 +28,7 @@ outcome index."><meta property="og:image" content="https://jespernwulff.github.i
     
     <a class="navbar-brand me-2" href="../index.html">apexog</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.1</small>
 
     
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -385,7 +385,7 @@ validation designs.</p>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Running UCI grid: 5 point(s) per instrument, 1 instrument(s), 5 total grid point(s).</span>
 <span class="r-in"><span><span class="va">fit</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ------------------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Plausibly-exogenous APE bounds (CHR 2012, UCI method)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Plausibly-exogenous APE bounds (UCI; Taylor &amp; Wulff 2026)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Estimator: cfprobit  |  First stage: linear  |  SE: two-step  |  N = 2000</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Endogenous: d</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Target:    APE of d</span>
@@ -410,7 +410,7 @@ validation designs.</p>
 <span class="r-msg co"><span class="r-pr">#&gt;</span>   ... 100 / 100 draws done</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">fit2</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ------------------------------------------------------------------------------</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Plausibly-exogenous APE bounds (CHR 2012, LTZ method, gaussian prior)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Plausibly-exogenous APE bounds (LTZ, gaussian prior; Taylor &amp; Wulff 2026)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Estimator: cfprobit  |  First stage: linear  |  SE: two-step  |  N = 2000</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Endogenous: d</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Target:    APE of d</span>
@@ -426,7 +426,7 @@ validation designs.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       exact Pr scale of the draws: mean 0.0013, sd 0.0107</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     iterations = 100</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> LTZ 95% interval (sampling noise convolved with the prior; CHR 2012 eq. 7):</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> LTZ 95% interval (sampling noise convolved with the prior):</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     APE(d)             95% CI = [0.080154, 0.164078]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Prior-only spread of the point estimates (sensitivity band, no sampling noise):</span>

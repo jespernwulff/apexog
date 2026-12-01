@@ -1,3 +1,18 @@
+# apexog 0.22.1
+
+* The paper to cite is Taylor and Wulff (2026), "Plausibly Exogenous
+  Instruments in Probit Models: Sensitivity Bounds for Average Partial and
+  Interaction Effects", arXiv:2611.23438.  `citation("apexog")` returns it
+  first.
+* Display only, no numeric change: the header printed by `print()` names the
+  method and that paper instead of "CHR 2012", and the local-to-zero interval
+  line no longer carries an equation number.  Mirrors Stata apexog 0.22.1.
+* Documentation aligned with the paper: the standard error of the
+  control-function estimator is described as the two-step one (Murphy-Topel
+  term plus the direct first-stage term), the coverage statements for the
+  union and local-to-zero intervals carry their conditions, and the scale
+  guide states when the wide-prior coverage formula applies.
+
 # apexog 0.22.0
 
 * `firststage = "biprobit"` accepts an AIE target: the interaction of the 0/1

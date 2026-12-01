@@ -56,7 +56,7 @@ data(promotion)
 apexog(promoted ~ tenure + manager, endog = training ~ subsidy,
        data = promotion, method = "uci", gmin = -0.10, gmax = 0.10, grid = 11)
 #> ------------------------------------------------------------------------------
-#> Plausibly-exogenous APE bounds (CHR 2012, UCI method)
+#> Plausibly-exogenous APE bounds (UCI; Taylor & Wulff 2026)
 #> Estimator: cfprobit  |  First stage: linear  |  SE: two-step  |  N = 4000
 #> Endogenous: training
 #> Target:    APE of training
@@ -84,7 +84,7 @@ apexog uci promoted tenure manager (training = subsidy), gmin(-0.10) gmax(0.10) 
 
 ```{.stata-output}
 ------------------------------------------------------------------------------
-Plausibly-exogenous APE bounds (CHR 2012, UCI method)
+Plausibly-exogenous APE bounds (UCI; Taylor & Wulff 2026)
 Estimator: cfprobit  |  First stage: linear  |  SE: two-step  |  N = 4000
 Endogenous: training
 Target:    APE of every endogenous regressor (default)
@@ -146,7 +146,7 @@ Taylor, L., & Wulff, J. N. (2026). Plausibly exogenous instruments in probit mod
 
 The paper gives the estimands, the variance of the two-step estimator, the coverage results for both intervals, the Monte Carlo evidence and three applications. To cite the software itself as well:
 
-Wulff, J. N. (2026). *apexog: Plausibly exogenous bounds for average partial effects in binary-outcome IV models.* R package and Stata command, version 0.22.0. <https://jespernwulff.github.io/apexog/>
+Wulff, J. N. (2026). *apexog: Plausibly exogenous bounds for average partial effects in binary-outcome IV models.* R package and Stata command, version 0.22.1. <https://jespernwulff.github.io/apexog/>
 
 The framework that the paper extends is due to Conley, T. G., Hansen, C. B., & Rossi, P. E. (2012). Plausibly exogenous. *Review of Economics and Statistics*, 94(1), 260–272. <https://doi.org/10.1162/REST_a_00139>
 

@@ -21,7 +21,7 @@ bibentry(
   author = person("Jesper N.", "Wulff"),
   title = "apexog: Plausibly Exogenous Bounds for Average Partial Effects in Binary-Outcome IV Models",
   year = "2026",
-  note = "R package and Stata command, version 0.22.0",
+  note = "R package and Stata command, version 0.22.1",
   url = "https://jespernwulff.github.io/apexog/"
 )
 

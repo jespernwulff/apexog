@@ -2,7 +2,7 @@
 * site_examples.do -- the Stata runs whose output is shown on the package site
 * (articles stata, binary-and-interactions, gamma-scale, uci-ltz, r-and-stata).
 * Uses the shipped example data in ../inst/extdata; the site loads the same
-* files from GitHub.  Run from this folder with apexog >= 0.20.1 on the adopath.
+* files from GitHub.  Run from this folder with the current apexog on the adopath.
 * The Stata graph is exported to ../man/figures (copied into the site).
 *==============================================================================
 clear all

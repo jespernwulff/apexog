@@ -81,7 +81,7 @@ well:
 
 Wulff, J. N. (2026). *apexog: Plausibly exogenous bounds for average partial
 effects in binary-outcome IV models.* R package and Stata command, version
-0.22.0. <https://jespernwulff.github.io/apexog/>
+0.22.1. <https://jespernwulff.github.io/apexog/>
 
 The framework that the paper extends is due to Conley, T. G., Hansen, C. B., &
 Rossi, P. E. (2012). Plausibly exogenous. *Review of Economics and

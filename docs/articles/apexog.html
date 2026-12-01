@@ -37,7 +37,7 @@
     
     <a class="navbar-brand me-2" href="../index.html">apexog</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.1</small>
 
     
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -158,7 +158,7 @@ and 0.10 on the latent index:</p>
 <span>              gmin <span class="op">=</span> <span class="op">-</span><span class="fl">0.10</span>, gmax <span class="op">=</span> <span class="fl">0.10</span>, grid <span class="op">=</span> <span class="fl">11</span>, verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="va">fit</span></span>
 <span><span class="co">#&gt; ------------------------------------------------------------------------------</span></span>
-<span><span class="co">#&gt; Plausibly-exogenous APE bounds (CHR 2012, UCI method)</span></span>
+<span><span class="co">#&gt; Plausibly-exogenous APE bounds (UCI; Taylor &amp; Wulff 2026)</span></span>
 <span><span class="co">#&gt; Estimator: cfprobit  |  First stage: linear  |  SE: two-step  |  N = 4000</span></span>
 <span><span class="co">#&gt; Endogenous: training</span></span>
 <span><span class="co">#&gt; Target:    APE of training</span></span>
@@ -236,7 +236,7 @@ normal with mean 0 and variance 0.0025 (standard deviation 0.05):</p>
 <span>              iterations <span class="op">=</span> <span class="fl">1000</span>, seed <span class="op">=</span> <span class="fl">101</span>, verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="va">ltz</span></span>
 <span><span class="co">#&gt; ------------------------------------------------------------------------------</span></span>
-<span><span class="co">#&gt; Plausibly-exogenous APE bounds (CHR 2012, LTZ method, gaussian prior)</span></span>
+<span><span class="co">#&gt; Plausibly-exogenous APE bounds (LTZ, gaussian prior; Taylor &amp; Wulff 2026)</span></span>
 <span><span class="co">#&gt; Estimator: cfprobit  |  First stage: linear  |  SE: two-step  |  N = 4000</span></span>
 <span><span class="co">#&gt; Endogenous: training</span></span>
 <span><span class="co">#&gt; Target:    APE of training</span></span>
@@ -252,7 +252,7 @@ normal with mean 0 and variance 0.0025 (standard deviation 0.05):</p>
 <span><span class="co">#&gt;       exact Pr scale of the draws: mean -0.0004, sd 0.0100</span></span>
 <span><span class="co">#&gt;     iterations = 1000</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; LTZ 95% interval (sampling noise convolved with the prior; CHR 2012 eq. 7):</span></span>
+<span><span class="co">#&gt; LTZ 95% interval (sampling noise convolved with the prior):</span></span>
 <span><span class="co">#&gt;     APE(training)      95% CI = [0.112442, 0.177756]</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Prior-only spread of the point estimates (sensitivity band, no sampling noise):</span></span>

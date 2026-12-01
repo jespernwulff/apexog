@@ -37,7 +37,7 @@
     
     <a class="navbar-brand me-2" href="../index.html">apexog</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.22.1</small>
 
     
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -275,7 +275,7 @@ manager:</p>
 <span>              gmin <span class="op">=</span> <span class="op">-</span><span class="fl">0.05</span>, gmax <span class="op">=</span> <span class="fl">0.05</span>, grid <span class="op">=</span> <span class="fl">5</span>, verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="va">aie</span></span>
 <span><span class="co">#&gt; ------------------------------------------------------------------------------</span></span>
-<span><span class="co">#&gt; Plausibly-exogenous AIE bounds (CHR 2012, UCI method)</span></span>
+<span><span class="co">#&gt; Plausibly-exogenous AIE bounds (UCI; Taylor &amp; Wulff 2026)</span></span>
 <span><span class="co">#&gt; Estimator: cfprobit  |  First stage: linear linear  |  SE: two-step  |  N = 4000</span></span>
 <span><span class="co">#&gt; Target:    Average Interaction Effect (training x manager): continuous-by-binary (first difference in manager)</span></span>
 <span><span class="co">#&gt; ------------------------------------------------------------------------------</span></span>
@@ -340,7 +340,7 @@ whose violation is then allowed for separately. In the
 <span>              gmin <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">0.1</span>, <span class="fl">0</span><span class="op">)</span>, gmax <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">0</span><span class="op">)</span>, grid <span class="op">=</span> <span class="fl">5</span>, verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="va">bpi</span></span>
 <span><span class="co">#&gt; ------------------------------------------------------------------------------</span></span>
-<span><span class="co">#&gt; Plausibly-exogenous AIE bounds (CHR 2012, UCI method)</span></span>
+<span><span class="co">#&gt; Plausibly-exogenous AIE bounds (UCI; Taylor &amp; Wulff 2026)</span></span>
 <span><span class="co">#&gt; Estimator: biprobit (recursive bivariate probit, MLE)  |  SE: delta method  |  N = 4000</span></span>
 <span><span class="co">#&gt; Target:    Average Interaction Effect (certified x manager): binary-by-binary (second discrete difference)</span></span>
 <span><span class="co">#&gt; ------------------------------------------------------------------------------</span></span>
